@@ -29,19 +29,24 @@
       <p class="subtitle">Automatically refreshed from live workload and provider billing</p>
 
       <section id="annual-estimate">
-        <h2>$18,253.11 per year</h2>
+        <h2>$37,855.39 per year at the last 7 days' rate</h2>
         <p>
-          The current incurred-cost forecast is
-          <strong>$1,521.09 per month</strong>.
+          Over the 7 complete UTC days from
+          <time datetime="2026-11-21T00:00:00Z">2026-11-21T00:00:00Z</time> the incurred-cost
+          forecast is <strong>$3,154.62 per month</strong>,
+          following current review volume. Averaged over the longer
+          30-day window it is
+          <strong>$22,917.41 per year</strong>
+          ($1,909.78 per month).
           It is a forward run rate at current submission volumes, not a statement
           of cash paid or prepaid credits purchased.
           Model cost applies GPT-6 Sol standard short-context prices to the observed review-token mix; token use and caching may change as Sol 6 reviews accumulate.
         </p>
         <ul>
-          <li><strong>OpenAI:</strong> $16,576.18 per year</li>
-          <li><strong>GitHub Actions:</strong> $1,593.92 per year</li>
+          <li><strong>OpenAI:</strong> $33,294.25 per year at the 7-day rate; $20,628.77 per year at the 30-day rate</li>
+          <li><strong>GitHub Actions:</strong> $4,413.20 per year at the 7-day rate; $2,205.64 per year at the 30-day rate</li>
           <li><strong>Cloudflare Workers Paid:</strong> $60.00 per year</li>
-          <li><strong>Cloudflare usage:</strong> $0.00 per year</li>
+          <li><strong>Cloudflare usage:</strong> $64.94 per year at the 7-day rate; $0.00 per year at the 30-day rate</li>
           <li><strong>Domains:</strong> $23.00 per year</li>
         </ul>
       </section>
@@ -49,10 +54,13 @@
       <section id="live-volume">
         <h2>Live workload</h2>
         <p>
-          The forecast annualizes the observed rate to
-          <strong>13,128 submissions</strong>,
-          11,157 completed reviews, and
-          7,410 registrations per year.
+          Over the 30-day window the forecast annualizes the observed rate to
+          <strong>16,766 submissions</strong>,
+          14,418 completed reviews, and
+          9,587 registrations per year.
+          Over the last 7 days the rate is
+          <strong>25,029 completed reviews</strong>
+          per year.
         </p>
       </section>
 
@@ -60,11 +68,15 @@
         <h2>Independent billing check</h2>
         <p>
           Retained conversation logs reprice to
-          <strong>$1,263.20</strong>, compared with
-          <strong>$1,362.43</strong> of OpenAI billed
+          <strong>$1,598.64</strong>, compared with
+          <strong>$1,695.52</strong> of OpenAI billed
           model cost over the same complete-day window. The resulting
-          reconciliation coverage is <strong>92.7%</strong>.
-          Palomar refuses to publish a refreshed estimate if this falls below 90%.
+          reconciliation coverage is <strong>94.3%</strong>.
+          Over the last 7 days the logs reprice to
+          <strong>$630.82</strong> against
+          <strong>$638.52</strong> billed
+          (<strong>98.8%</strong>).
+          Palomar refuses to publish a refreshed estimate if either falls below 90%.
         </p>
       </section>
 
@@ -72,9 +84,9 @@
         <h2>Freshness and method</h2>
         <p>
           This passing report was generated at
-          <time datetime="2026-11-23T14:45:14.856526Z">2026-11-23T14:45:14.856526Z</time> from the window
-          <time datetime="2026-10-24T00:00:00Z">2026-10-24T00:00:00Z</time> through, but excluding,
-          <time datetime="2026-11-23T00:00:00Z">2026-11-23T00:00:00Z</time>
+          <time datetime="2026-11-28T22:23:17.197423Z">2026-11-28T22:23:17.197423Z</time> from the window
+          <time datetime="2026-10-29T00:00:00Z">2026-10-29T00:00:00Z</time> through, but excluding,
+          <time datetime="2026-11-28T00:00:00Z">2026-11-28T00:00:00Z</time>
           (30.0 complete days).
         </p>
         <p>
