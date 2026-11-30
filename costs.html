@@ -29,24 +29,26 @@
       <p class="subtitle">Automatically refreshed from live workload and provider billing</p>
 
       <section id="annual-estimate">
-        <h2>$48,065.26 per year at the last 7 days' rate</h2>
+        <h2>$80,920.46 per year at the last 7 days' rate</h2>
         <p>
           Over the 7 complete UTC days from
-          <time datetime="2026-11-22T00:00:00Z">2026-11-22T00:00:00Z</time> the incurred-cost
-          forecast is <strong>$4,005.44 per month</strong>,
+          <time datetime="2026-11-23T00:00:00Z">2026-11-23T00:00:00Z</time> the incurred-cost
+          forecast is <strong>$6,743.37 per month</strong>,
           following current review volume. Averaged over the longer
           30-day window it is
-          <strong>$24,527.50 per year</strong>
-          ($2,043.96 per month).
+          <strong>$40,486.97 per year</strong>
+          ($3,373.91 per month).
           It is a forward run rate at current submission volumes, not a statement
           of cash paid or prepaid credits purchased.
           Model cost applies GPT-6 Sol standard short-context prices to the observed review-token mix; token use and caching may change as Sol 6 reviews accumulate.
         </p>
         <ul>
-          <li><strong>OpenAI:</strong> $42,774.04 per year at the 7-day rate; $22,120.40 per year at the 30-day rate</li>
-          <li><strong>GitHub Actions:</strong> $5,122.35 per year at the 7-day rate; $2,324.09 per year at the 30-day rate</li>
+          <li><strong>OpenAI:</strong> $52,304.67 per year at the 7-day rate; $24,906.52 per year at the 30-day rate</li>
+          <li><strong>GitHub Actions:</strong> $5,828.65 per year at the 7-day rate; $2,530.89 per year at the 30-day rate</li>
+          <li><strong>Namespace runners</strong> (list-price estimate from job timings, not a bill):
+          $22,579.53 per year at the 7-day rate; $12,966.55 per year at the 30-day rate</li>
           <li><strong>Cloudflare Workers Paid:</strong> $60.00 per year</li>
-          <li><strong>Cloudflare usage:</strong> $85.88 per year at the 7-day rate; $0.00 per year at the 30-day rate</li>
+          <li><strong>Cloudflare usage:</strong> $124.60 per year at the 7-day rate; $0.00 per year at the 30-day rate</li>
           <li><strong>Domains:</strong> $23.00 per year</li>
         </ul>
       </section>
@@ -55,11 +57,11 @@
         <h2>Live workload</h2>
         <p>
           Over the 30-day window the forecast annualizes the observed rate to
-          <strong>18,384 submissions</strong>,
-          15,707 completed reviews, and
-          10,707 registrations per year.
+          <strong>20,793 submissions</strong>,
+          18,116 completed reviews, and
+          12,361 registrations per year.
           Over the last 7 days the rate is
-          <strong>32,902 completed reviews</strong>
+          <strong>41,245 completed reviews</strong>
           per year.
         </p>
       </section>
@@ -68,14 +70,14 @@
         <h2>Independent billing check</h2>
         <p>
           Retained conversation logs reprice to
-          <strong>$1,721.74</strong>, compared with
-          <strong>$1,818.12</strong> of OpenAI billed
+          <strong>$1,950.77</strong>, compared with
+          <strong>$2,047.11</strong> of OpenAI billed
           model cost over the same complete-day window. The resulting
-          reconciliation coverage is <strong>94.7%</strong>.
+          reconciliation coverage is <strong>95.3%</strong>.
           Over the last 7 days the logs reprice to
-          <strong>$810.86</strong> against
-          <strong>$820.32</strong> billed
-          (<strong>98.8%</strong>).
+          <strong>$994.39</strong> against
+          <strong>$1,003.10</strong> billed
+          (<strong>99.1%</strong>).
           Palomar refuses to publish a refreshed estimate if either falls below 90%.
         </p>
       </section>
@@ -84,16 +86,18 @@
         <h2>Freshness and method</h2>
         <p>
           This passing report was generated at
-          <time datetime="2026-11-29T13:17:43.114670Z">2026-11-29T13:17:43.114670Z</time> from the window
-          <time datetime="2026-10-30T00:00:00Z">2026-10-30T00:00:00Z</time> through, but excluding,
-          <time datetime="2026-11-29T00:00:00Z">2026-11-29T00:00:00Z</time>
+          <time datetime="2026-11-30T02:52:32.351763Z">2026-11-30T02:52:32.351763Z</time> from the window
+          <time datetime="2026-10-31T00:00:00Z">2026-10-31T00:00:00Z</time> through, but excluding,
+          <time datetime="2026-11-30T00:00:00Z">2026-11-30T00:00:00Z</time>
           (30.0 complete days).
         </p>
         <p>
           Submission and conversation-token rates come from Palomar's retained
           operational records. OpenAI, GitHub, and Cloudflare usage amounts come
           from their live billing or analytics APIs. Workers Paid and domain
-          renewals are confirmed fixed costs. This public page contains only the
+          renewals are confirmed fixed costs. Namespace runner cost is an estimate:
+          GitHub job timings for verification, rendering, and Submission CI priced
+          at Namespace's list rate, not a Namespace bill. This public page contains only the
           aggregate result; it contains no submissions, identities, API keys,
           project identifiers, or private provider responses.
         </p>
