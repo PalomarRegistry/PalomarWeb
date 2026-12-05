@@ -999,6 +999,11 @@ async function renderEntry(
       ),
       detailRow("Verification workflow commit", entry.verification.workflow_commit),
       detailRow("Workflow run attempt", String(entry.verification.workflow_run_attempt)),
+      externalDetailRow(
+        "Re-run the check",
+        `tools/reproduce-entry ${entry.id}-v${entry.version}`,
+        "https://github.com/PalomarRegistry/PalomarDatabaseTools#reproducing-an-entry",
+      ),
       licenceRow(entry, sourceAvailability),
     );
   }
