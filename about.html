@@ -379,12 +379,17 @@
         <p>
           Lean’s replay is a second pass rather than a second implementation: it
           guards against a proof that manipulated the elaborator, not against a
-          bug in Lean’s kernel itself. Palomar therefore always requires
-          <code>nanoda</code> as a genuinely independent check and publishes
-          the exact kernels used with every registry entry: the NanoDa commit
-          for earlier records, the toolchain-bundled kernels and their digests
-          for records verified by <code>lake comparator</code>. We encourage
-          readers to reproduce the recorded checks themselves:
+          bug in Lean’s kernel itself. Palomar therefore always requires a
+          genuinely independent second kernel: <code>con-ron</code>, or
+          <code>con-leche</code> from the same release when
+          <code>con-ron</code> runs out of time or reaches one of its size
+          limits. Any rejection blocks registration. <code>nanoda</code> also
+          replays the proof as an advisory check, and is listed when it accepts.
+          Palomar publishes the exact kernels used with every registry entry:
+          the NanoDa commit for earlier records, and the independent kernels
+          that accepted and their digests for records verified by
+          <code>lake comparator</code>. We encourage readers to reproduce the
+          recorded checks themselves:
         </p>
         <ul class="checkers">
           <li>
@@ -396,17 +401,26 @@
             it uses Lean’s own kernel.
           </li>
           <li>
+            <strong><a href="https://github.com/leanprover/con-leche">con-leche</a></strong>
+            is an independent kernel implementation written in Lean, with a
+            machine-checked proof of consistency.
+            <strong><a href="https://github.com/leanprover/con-ron">con-ron</a></strong>
+            is its Rust port, proved to match it. Neither shares Lean’s kernel
+            code, so they can catch a class of problem that neither
+            Comparator’s replay nor <code>leanchecker</code> can.
+          </li>
+          <li>
             <strong><a href="https://github.com/robsimmons/nanoda_lib">nanoda</a></strong>
-            is an independent kernel implementation written in Rust. It does not
-            share Lean’s kernel code, so it can catch a class of problem that
-            neither Comparator’s replay nor <code>leanchecker</code> can.
+            is another independent kernel implementation written in Rust.
+            Palomar runs it as an advisory check: some very large proofs exceed
+            its fixed capacity.
           </li>
         </ul>
         <p>
           The Lean reference manual’s
           <a href="https://lean-lang.org/doc/reference/latest/ValidatingProofs/">guide to validating a Lean proof</a>
-          describes Lean’s replay and NanoDa. For additional recorded checkers
-          such as <code>con-ron</code>, consult the
+          describes Lean’s replay and NanoDa. For <code>con-ron</code> and
+          <code>con-leche</code>, consult the
           <a href="https://arena.lean-lang.org/">Lean Kernel Arena</a> and the
           entry’s archived mechanical report.
         </p>

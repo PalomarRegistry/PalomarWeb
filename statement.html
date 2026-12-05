@@ -108,8 +108,9 @@
             and what is being ensured by Lean. Further, comparator allows Palomar
             to securely check the proof (even in the face of adversarial Lean
             proofs). Palomar also replays every exported proof through a second,
-            independently implemented kernel (<code>nanoda</code>) as well as
-            Lean’s own, and publishes the exact commit of each with the entry.
+            independently implemented kernel (<code>con-ron</code>, or
+            <code>con-leche</code> when <code>con-ron</code> cannot decide) as
+            well as Lean’s own, and publishes the kernels used with the entry.
           </li>
           <li>
             Every submission must have a
