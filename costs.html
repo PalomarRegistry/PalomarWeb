@@ -28,38 +28,35 @@
       <h1>Operating cost run rate</h1>
       <p class="subtitle">Automatically refreshed from live workload and provider billing</p>
       <p id="cost-generated" class="cost-generated" data-stale-after-hours="36">
-        Generated <time datetime="2026-12-06T18:37:41.074287Z">2026-12-06 18:37 UTC</time>.
+        Generated <time datetime="2026-12-06T18:49:25.262804Z">2026-12-06 18:49 UTC</time>.
         It refreshes daily; a page more than 36 hours old is stale.
       </p>
 
-      <section id="warnings" class="cost-warnings" role="note">
-        <h2>Warnings</h2>
-        <ul>
-          <li>Retained logs do not reconcile with OpenAI billing: they reprice to 94.4% of billed model cost (the check needs 90% to 111%) and cover as little as 83.3% of one billed token line. The OpenAI forecast is logged usage at current prices, not scaled to billing.</li>
-          <li>Last 7 days: Retained logs do not reconcile with OpenAI billing: they reprice to 93.8% of billed model cost (the check needs 90% to 111%) and cover as little as 83.3% of one billed token line. The OpenAI forecast is logged usage at current prices, not scaled to billing.</li>
-        </ul>
-      </section>
-
       <section id="annual-estimate">
-        <h2>$78,772.37 per year at the last 7 days' rate</h2>
+        <h2>$79,001.56 per year at the last 7 days' rate</h2>
         <p>
           Over the 7 complete UTC days from
           <time datetime="2026-11-29T00:00:00Z">2026-11-29T00:00:00Z</time> the incurred-cost
-          forecast is <strong>$6,564.36 per month</strong>,
+          forecast is <strong>$6,583.46 per month</strong>,
           following current review volume. Averaged over the longer
           30-day window it is
-          <strong>$46,652.09 per year</strong>
-          ($3,887.67 per month).
+          <strong>$47,617.19 per year</strong>
+          ($3,968.10 per month).
           It is a forward run rate at current submission volumes, not a statement
           of cash paid or prepaid credits purchased.
           Model cost applies GPT-6.2 Sol standard short-context prices to the observed review-token mix; token use and caching may change as Sol 6 reviews accumulate.
         </p>
         <ul>
-          <li><strong>OpenAI:</strong> $47,141.92 per year at the 7-day rate; $26,886.66 per year at the 30-day rate</li>
+          <li><strong>OpenAI:</strong> $47,371.12 per year at the 7-day rate; $27,851.76 per year at the 30-day rate</li>
           <li><strong>Reviews billed to a ChatGPT plan, not the API:</strong>
           516 in the 30-day window, $424.35 at API list
           prices. They count as workload and are in the forecast at those prices, but
           are left out of the billing check below.</li>
+          <li><strong>Operator canary reviews</strong> (trial runs of a candidate reviewer, not
+          production): 40 in 10 runs
+          in the 30-day window, $28.36 at API list prices. They are
+          billed to the API, so they are in the billing check below, but they are not counted
+          as workload or in the forecast.</li>
           <li><strong>GitHub Actions:</strong> $4,667.48 per year at the 7-day rate; $3,163.09 per year at the 30-day rate</li>
           <li><strong>Namespace runners</strong> (list-price estimate from job timings, not a bill):
           $26,686.71 per year at the 7-day rate; $16,498.58 per year at the 30-day rate</li>
@@ -86,14 +83,14 @@
         <h2>Independent billing check</h2>
         <p>
           Retained conversation logs reprice to
-          <strong>$1,951.81</strong>, compared with
+          <strong>$1,980.18</strong>, compared with
           <strong>$2,068.15</strong> of OpenAI billed
           model cost over the same complete-day window. The resulting
-          reconciliation coverage is <strong>94.4%</strong>.
+          reconciliation coverage is <strong>95.7%</strong>.
           Over the last 7 days the logs reprice to
-          <strong>$506.41</strong> against
+          <strong>$534.77</strong> against
           <strong>$539.67</strong> billed
-          (<strong>93.8%</strong>).
+          (<strong>99.1%</strong>).
           If either falls below 90%, the logs reprice to more than 111% of billing,
           or billing is missing for logged usage, the page is still refreshed and a
           warning at the top says so.
@@ -104,7 +101,7 @@
         <h2>Freshness and method</h2>
         <p>
           This report was generated at
-          <time datetime="2026-12-06T18:37:41.074287Z">2026-12-06T18:37:41.074287Z</time> from the window
+          <time datetime="2026-12-06T18:49:25.262804Z">2026-12-06T18:49:25.262804Z</time> from the window
           <time datetime="2026-11-06T00:00:00Z">2026-11-06T00:00:00Z</time> through, but excluding,
           <time datetime="2026-12-06T00:00:00Z">2026-12-06T00:00:00Z</time>
           (30.0 complete days).
