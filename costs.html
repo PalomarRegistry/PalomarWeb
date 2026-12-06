@@ -28,31 +28,40 @@
       <h1>Operating cost run rate</h1>
       <p class="subtitle">Automatically refreshed from live workload and provider billing</p>
       <p id="cost-generated" class="cost-generated" data-stale-after-hours="36">
-        Generated <time datetime="2026-12-01T22:33:55.747229Z">2026-12-01 22:33 UTC</time>.
+        Generated <time datetime="2026-12-06T18:24:47.174309Z">2026-12-06 18:24 UTC</time>.
         It refreshes daily; a page more than 36 hours old is stale.
       </p>
 
+      <section id="warnings" class="cost-warnings" role="note">
+        <h2>Warnings</h2>
+        <ul>
+          <li>OpenAI Costs shows no matching charge for 444,327,023 review tokens logged on 2026-12-02, 2026-12-03. They are left out of the billing check; the forecast still counts them at current prices.</li>
+          <li>Retained logs do not reconcile with OpenAI billing: they reprice to 99.7% of billed model cost (the check needs 90% to 111%) and cover as little as 83.3% of one billed token line. The OpenAI forecast is logged usage at current prices, not scaled to billing.</li>
+          <li>Last 7 days: Retained logs do not reconcile with OpenAI billing: they reprice to 114.3% of billed model cost (the check needs 90% to 111%) and cover as little as 83.3% of one billed token line. The OpenAI forecast is logged usage at current prices, not scaled to billing.</li>
+        </ul>
+      </section>
+
       <section id="annual-estimate">
-        <h2>$78,583.21 per year at the last 7 days' rate</h2>
+        <h2>$78,772.37 per year at the last 7 days' rate</h2>
         <p>
           Over the 7 complete UTC days from
-          <time datetime="2026-11-24T00:00:00Z">2026-11-24T00:00:00Z</time> the incurred-cost
-          forecast is <strong>$6,548.60 per month</strong>,
+          <time datetime="2026-11-29T00:00:00Z">2026-11-29T00:00:00Z</time> the incurred-cost
+          forecast is <strong>$6,564.36 per month</strong>,
           following current review volume. Averaged over the longer
           30-day window it is
-          <strong>$41,088.10 per year</strong>
-          ($3,424.01 per month).
+          <strong>$46,652.09 per year</strong>
+          ($3,887.67 per month).
           It is a forward run rate at current submission volumes, not a statement
           of cash paid or prepaid credits purchased.
-          
+          Model cost applies GPT-6.2 Sol standard short-context prices to the observed review-token mix; token use and caching may change as Sol 6 reviews accumulate.
         </p>
         <ul>
-          <li><strong>OpenAI:</strong> $49,755.17 per year at the 7-day rate; $24,916.95 per year at the 30-day rate</li>
-          <li><strong>GitHub Actions:</strong> $5,743.47 per year at the 7-day rate; $2,613.51 per year at the 30-day rate</li>
+          <li><strong>OpenAI:</strong> $47,141.92 per year at the 7-day rate; $26,886.66 per year at the 30-day rate</li>
+          <li><strong>GitHub Actions:</strong> $4,667.48 per year at the 7-day rate; $3,163.09 per year at the 30-day rate</li>
           <li><strong>Namespace runners</strong> (list-price estimate from job timings, not a bill):
-          $22,868.61 per year at the 7-day rate; $13,474.63 per year at the 30-day rate</li>
+          $26,686.71 per year at the 7-day rate; $16,498.58 per year at the 30-day rate</li>
           <li><strong>Cloudflare Workers Paid:</strong> $60.00 per year</li>
-          <li><strong>Cloudflare usage:</strong> $132.96 per year at the 7-day rate; $0.00 per year at the 30-day rate</li>
+          <li><strong>Cloudflare usage:</strong> $193.25 per year at the 7-day rate; $20.76 per year at the 30-day rate</li>
           <li><strong>Domains:</strong> $23.00 per year</li>
         </ul>
       </section>
@@ -61,11 +70,11 @@
         <h2>Live workload</h2>
         <p>
           Over the 30-day window the forecast annualizes the observed rate to
-          <strong>22,010 submissions</strong>,
-          18,153 completed reviews, and
-          12,520 registrations per year.
+          <strong>28,738 submissions</strong>,
+          24,869 completed reviews, and
+          15,500 registrations per year.
           Over the last 7 days the rate is
-          <strong>39,524 completed reviews</strong>
+          <strong>49,796 completed reviews</strong>
           per year.
         </p>
       </section>
@@ -74,14 +83,14 @@
         <h2>Independent billing check</h2>
         <p>
           Retained conversation logs reprice to
-          <strong>$1,950.72</strong>, compared with
-          <strong>$2,047.97</strong> of OpenAI billed
+          <strong>$2,062.28</strong>, compared with
+          <strong>$2,068.15</strong> of OpenAI billed
           model cost over the same complete-day window. The resulting
-          reconciliation coverage is <strong>95.3%</strong>.
+          reconciliation coverage is <strong>99.7%</strong>.
           Over the last 7 days the logs reprice to
-          <strong>$943.19</strong> against
-          <strong>$954.21</strong> billed
-          (<strong>98.8%</strong>).
+          <strong>$616.88</strong> against
+          <strong>$539.67</strong> billed
+          (<strong>114.3%</strong>).
           If either falls below 90%, the logs reprice to more than 111% of billing,
           or billing is missing for logged usage, the page is still refreshed and a
           warning at the top says so.
@@ -92,9 +101,9 @@
         <h2>Freshness and method</h2>
         <p>
           This report was generated at
-          <time datetime="2026-12-01T22:33:55.747229Z">2026-12-01T22:33:55.747229Z</time> from the window
-          <time datetime="2026-11-01T00:00:00Z">2026-11-01T00:00:00Z</time> through, but excluding,
-          <time datetime="2026-12-01T00:00:00Z">2026-12-01T00:00:00Z</time>
+          <time datetime="2026-12-06T18:24:47.174309Z">2026-12-06T18:24:47.174309Z</time> from the window
+          <time datetime="2026-11-06T00:00:00Z">2026-11-06T00:00:00Z</time> through, but excluding,
+          <time datetime="2026-12-06T00:00:00Z">2026-12-06T00:00:00Z</time>
           (30.0 complete days).
         </p>
         <p>
