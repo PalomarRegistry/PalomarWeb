@@ -23,6 +23,7 @@ const browserModuleFiles = [
   "challenge-presentation.mjs",
   "citation-presentation.mjs",
   "clipboard.mjs",
+  "cost-freshness.js",
   "entry-history-presentation.mjs",
   "entry-pages.mjs",
   "formalization-presentation.mjs",
@@ -182,6 +183,7 @@ export async function buildSite({ output, version }) {
       .replaceAll('href="assets/style.css"', `href="assets/style.css?v=${version}"`)
       .replaceAll('href="/assets/style.css"', `href="/assets/style.css?v=${version}"`)
       .replaceAll('src="assets/about.js"', `src="assets/about.js?v=${version}"`)
+      .replaceAll('src="assets/cost-freshness.js"', `src="assets/cost-freshness.js?v=${version}"`)
       .replaceAll('src="assets/app.js"', `src="assets/app.js?v=${version}"`);
     await writeFile(target, versioned);
   }

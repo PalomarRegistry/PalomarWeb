@@ -512,6 +512,34 @@ button:focus-visible {
   color: var(--caution);
 }
 
+/* The generated cost page: when it was made, whether that is too long ago,
+   and any warnings the generator attached to its figures. */
+.cost-generated {
+  margin: -0.4rem 0 1.4rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--line);
+}
+
+.cost-generated.stale {
+  border-left-color: var(--warning);
+  color: var(--warning);
+}
+
+.cost-generated .cost-stale {
+  text-transform: none;
+}
+
+.cost-warnings {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--caution);
+  background: var(--notice-paper);
+}
+
+.cost-warnings h2 {
+  margin-top: 0.2rem;
+  color: var(--caution);
+}
+
 .status.empty {
   padding-block: 2rem;
 }

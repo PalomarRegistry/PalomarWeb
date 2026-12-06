@@ -27,6 +27,10 @@
     <main id="content" class="about faq">
       <h1>Operating cost run rate</h1>
       <p class="subtitle">Automatically refreshed from live workload and provider billing</p>
+      <p id="cost-generated" class="cost-generated" data-stale-after-hours="36">
+        Generated <time datetime="2026-12-01T22:33:55.747229Z">2026-12-01 22:33 UTC</time>.
+        It refreshes daily; a page more than 36 hours old is stale.
+      </p>
 
       <section id="annual-estimate">
         <h2>$78,583.21 per year at the last 7 days' rate</h2>
@@ -40,7 +44,7 @@
           ($3,424.01 per month).
           It is a forward run rate at current submission volumes, not a statement
           of cash paid or prepaid credits purchased.
-          Model cost applies GPT-6 Sol standard short-context prices to the observed review-token mix; token use and caching may change as Sol 6 reviews accumulate.
+          
         </p>
         <ul>
           <li><strong>OpenAI:</strong> $49,755.17 per year at the 7-day rate; $24,916.95 per year at the 30-day rate</li>
@@ -78,14 +82,16 @@
           <strong>$943.19</strong> against
           <strong>$954.21</strong> billed
           (<strong>98.8%</strong>).
-          Palomar refuses to publish a refreshed estimate if either falls below 90%.
+          If either falls below 90%, the logs reprice to more than 111% of billing,
+          or billing is missing for logged usage, the page is still refreshed and a
+          warning at the top says so.
         </p>
       </section>
 
       <section id="freshness">
         <h2>Freshness and method</h2>
         <p>
-          This passing report was generated at
+          This report was generated at
           <time datetime="2026-12-01T22:33:55.747229Z">2026-12-01T22:33:55.747229Z</time> from the window
           <time datetime="2026-11-01T00:00:00Z">2026-11-01T00:00:00Z</time> through, but excluding,
           <time datetime="2026-12-01T00:00:00Z">2026-12-01T00:00:00Z</time>
@@ -108,5 +114,6 @@
       <div><span class="footer-brand">Palomar</span><span> — a registry of Lean-verified results</span></div>
       <div class="footer-links"><a href="https://github.com/PalomarRegistry/PalomarPolicy">Policy</a><a href="/privacy">Privacy</a><a href="/llms.txt">llms.txt</a><a href="https://data.palomar-registry.org/recent.json">Data</a><a href="https://github.com/PalomarRegistry/PalomarWeb">Source</a></div>
     </footer>
+    <script type="module" src="assets/cost-freshness.js"></script>
   </body>
 </html>
