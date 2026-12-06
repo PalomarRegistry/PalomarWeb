@@ -28,16 +28,15 @@
       <h1>Operating cost run rate</h1>
       <p class="subtitle">Automatically refreshed from live workload and provider billing</p>
       <p id="cost-generated" class="cost-generated" data-stale-after-hours="36">
-        Generated <time datetime="2026-12-06T18:24:47.174309Z">2026-12-06 18:24 UTC</time>.
+        Generated <time datetime="2026-12-06T18:37:41.074287Z">2026-12-06 18:37 UTC</time>.
         It refreshes daily; a page more than 36 hours old is stale.
       </p>
 
       <section id="warnings" class="cost-warnings" role="note">
         <h2>Warnings</h2>
         <ul>
-          <li>OpenAI Costs shows no matching charge for 444,327,023 review tokens logged on 2026-12-02, 2026-12-03. They are left out of the billing check; the forecast still counts them at current prices.</li>
-          <li>Retained logs do not reconcile with OpenAI billing: they reprice to 99.7% of billed model cost (the check needs 90% to 111%) and cover as little as 83.3% of one billed token line. The OpenAI forecast is logged usage at current prices, not scaled to billing.</li>
-          <li>Last 7 days: Retained logs do not reconcile with OpenAI billing: they reprice to 114.3% of billed model cost (the check needs 90% to 111%) and cover as little as 83.3% of one billed token line. The OpenAI forecast is logged usage at current prices, not scaled to billing.</li>
+          <li>Retained logs do not reconcile with OpenAI billing: they reprice to 94.4% of billed model cost (the check needs 90% to 111%) and cover as little as 83.3% of one billed token line. The OpenAI forecast is logged usage at current prices, not scaled to billing.</li>
+          <li>Last 7 days: Retained logs do not reconcile with OpenAI billing: they reprice to 93.8% of billed model cost (the check needs 90% to 111%) and cover as little as 83.3% of one billed token line. The OpenAI forecast is logged usage at current prices, not scaled to billing.</li>
         </ul>
       </section>
 
@@ -57,6 +56,10 @@
         </p>
         <ul>
           <li><strong>OpenAI:</strong> $47,141.92 per year at the 7-day rate; $26,886.66 per year at the 30-day rate</li>
+          <li><strong>Reviews billed to a ChatGPT plan, not the API:</strong>
+          516 in the 30-day window, $424.35 at API list
+          prices. They count as workload and are in the forecast at those prices, but
+          are left out of the billing check below.</li>
           <li><strong>GitHub Actions:</strong> $4,667.48 per year at the 7-day rate; $3,163.09 per year at the 30-day rate</li>
           <li><strong>Namespace runners</strong> (list-price estimate from job timings, not a bill):
           $26,686.71 per year at the 7-day rate; $16,498.58 per year at the 30-day rate</li>
@@ -83,14 +86,14 @@
         <h2>Independent billing check</h2>
         <p>
           Retained conversation logs reprice to
-          <strong>$2,062.28</strong>, compared with
+          <strong>$1,951.81</strong>, compared with
           <strong>$2,068.15</strong> of OpenAI billed
           model cost over the same complete-day window. The resulting
-          reconciliation coverage is <strong>99.7%</strong>.
+          reconciliation coverage is <strong>94.4%</strong>.
           Over the last 7 days the logs reprice to
-          <strong>$616.88</strong> against
+          <strong>$506.41</strong> against
           <strong>$539.67</strong> billed
-          (<strong>114.3%</strong>).
+          (<strong>93.8%</strong>).
           If either falls below 90%, the logs reprice to more than 111% of billing,
           or billing is missing for logged usage, the page is still refreshed and a
           warning at the top says so.
@@ -101,7 +104,7 @@
         <h2>Freshness and method</h2>
         <p>
           This report was generated at
-          <time datetime="2026-12-06T18:24:47.174309Z">2026-12-06T18:24:47.174309Z</time> from the window
+          <time datetime="2026-12-06T18:37:41.074287Z">2026-12-06T18:37:41.074287Z</time> from the window
           <time datetime="2026-11-06T00:00:00Z">2026-11-06T00:00:00Z</time> through, but excluding,
           <time datetime="2026-12-06T00:00:00Z">2026-12-06T00:00:00Z</time>
           (30.0 complete days).
