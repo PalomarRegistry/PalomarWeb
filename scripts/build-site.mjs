@@ -19,6 +19,7 @@ const publicFiles = [...htmlFiles, "site.webmanifest", "favicon.svg", "llms.txt"
 const browserModuleFiles = [
   "about.js",
   "app.js",
+  "badge-presentation.mjs",
   "bibliography.mjs",
   "challenge-presentation.mjs",
   "citation-presentation.mjs",
