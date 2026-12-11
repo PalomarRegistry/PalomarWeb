@@ -18,6 +18,7 @@ import {
 } from "./entry-pages.mjs";
 import { createChallengePresentation } from "./challenge-presentation.mjs";
 import { entryReferenceLinks, mathematicalSourceUrl } from "./bibliography.mjs";
+import { canonicalRepository, createBadgePresentation } from "./badge-presentation.mjs";
 import { createCitationPresentation } from "./citation-presentation.mjs";
 import { createEntryHistoryPresentation } from "./entry-history-presentation.mjs";
 import { createFormalizationPresentation } from "./formalization-presentation.mjs";
@@ -95,6 +96,7 @@ const {
   dataSource,
   fetchJson,
   loadAvailabilityBounded,
+  loadRepositoryEntries,
   loadResults,
   loadRecentRenders,
   loadEntry,
@@ -581,6 +583,20 @@ const {
   versionNotice,
 } = createEntryHistoryPresentation({ document, localPageUrl, window });
 const { citationSection } = createCitationPresentation({ document, navigator, window });
+
+function repositoryListPageUrl(repository) {
+  const target = new URL("/", window.location.href);
+  target.search = "";
+  target.searchParams.set("repo", repository);
+  return carryLocalOverrides(target);
+}
+
+const { badgeSection } = createBadgePresentation({
+  document,
+  navigator,
+  window,
+  localListUrl: repositoryListPageUrl,
+});
 
 /** One kind of assurance, named so the two can be told apart at a glance. */
 function assurance(kind, ...content) {
@@ -1084,6 +1100,11 @@ async function renderEntry(
   });
   const versionNoticeNode = versionNotice(entry, currentVersion);
   const citation = citationSection(entry);
+  const repository = canonicalRepository(entry.source.repository);
+  const badges = badgeSection(entry, {
+    databaseBase,
+    repositoryEntries: repository === null ? null : loadRepositoryEntries(repository),
+  });
   const history = versionHistory(entry, versions, currentVersion);
   content.append(heading);
   // A broken or degraded source affects every link on the page and remains a
@@ -1104,6 +1125,7 @@ async function renderEntry(
     provenanceSection(entry, sourceAvailability),
     classificationSection(entry),
     citation,
+    badges,
     editorial,
     history,
   );

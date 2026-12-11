@@ -20,6 +20,19 @@ export function renderRegistryPage({ document, window, loadResults, renderRows }
     navigation.append(node);
     return node;
   }
+  // One source repository, from `?repo=owner/name`: where a repository's
+  // README badge links. Shown, and removable, while it narrows the list.
+  const repositoryFilter = (() => {
+    let node = document.getElementById("repository-filter");
+    if (node) return node;
+    node = document.createElement("p");
+    node.id = "repository-filter";
+    node.className = "repository-filter";
+    node.hidden = true;
+    const anchor = document.querySelector("#registry-search") || grid;
+    anchor.after(node);
+    return node;
+  })();
   const previous = button("registry-previous", "Previous");
   const next = button("registry-next", "Next");
   const refresh = button("registry-refresh", "Retry");
@@ -46,7 +59,29 @@ export function renderRegistryPage({ document, window, loadResults, renderRows }
     for (const [name, input] of controls) if (input) input.value = p.get(name) || (name === "order" ? "updated" : "");
     mark(".filter", "trust", p.get("trust") || "all");
     mark(".view-button", "view", view());
+    showRepository(p.get("repo"));
   };
+  function showRepository(repository) {
+    repositoryFilter.replaceChildren();
+    repositoryFilter.hidden = !repository;
+    if (!repository) return;
+    const name = document.createElement("code");
+    name.textContent = repository;
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "repository-filter-clear";
+    clear.textContent = "Show all repositories";
+    clear.addEventListener("click", () => {
+      // Through apply(), so whatever the other controls now say is what is
+      // asked, including an edit still waiting out the typing pause.
+      const p = parameters();
+      p.delete("repo");
+      navigate(p, true);
+      showRepository(null);
+      apply();
+    });
+    repositoryFilter.append("Showing entries from the source repository ", name, ". ", clear);
+  }
   const navigate = (p, replace = false) => {
     const url = new URL(window.location.href);
     url.search = p.toString();

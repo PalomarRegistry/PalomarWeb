@@ -4,6 +4,7 @@ import {
   entryRecordUrl,
   recentRendersUrl,
   recentUrl,
+  repositoryLookupUrl,
   selectAvailabilityUrl,
   selectDatabaseUrl,
   selectRenderBase,
@@ -16,6 +17,7 @@ import {
   validateRecent,
   validateQueryPage,
   validateRecentRenders,
+  validateRepositoryLookup,
   validateSubjectHead,
   validateSubjectPage,
   validateSubjectYear,
@@ -103,7 +105,7 @@ export function createRegistryLoader({
   async function loadResults(parameters, { signal } = {}) {
     const { databaseBase } = dataSource();
     const url = new URL("api/v1/results", databaseBase);
-    for (const name of ["q", "arxiv", "msc", "trust", "order", "from", "to", "cursor"]) {
+    for (const name of ["q", "arxiv", "msc", "trust", "order", "from", "to", "repo", "cursor"]) {
       if (parameters.has(name)) url.searchParams.set(name, parameters.get(name));
     }
     const response = await fetch(url, { signal });
@@ -250,8 +252,28 @@ export function createRegistryLoader({
     };
   }
 
+  /**
+   * How many active results a repository holds, or null when that cannot be
+   * told. Ancillary: it decides only whether to offer a repository badge.
+   */
+  async function loadRepositoryEntries(repository) {
+    try {
+      const { databaseBase } = dataSource();
+      return validateRepositoryLookup(
+        await fetchJson(repositoryLookupUrl(repository, databaseBase)),
+        repository,
+      );
+    } catch (error) {
+      if (error?.status !== 404) {
+        warn(`Repository lookup is unavailable: ${error?.message || String(error)}`);
+      }
+      return null;
+    }
+  }
+
   return {
     dataSource,
+    loadRepositoryEntries,
     loadResults,
     fetchJson,
     loadAvailabilityBounded,

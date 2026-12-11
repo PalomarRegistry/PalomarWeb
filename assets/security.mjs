@@ -797,6 +797,48 @@ export function entryRecordUrl(summary, databaseBase) {
   return resolved;
 }
 
+const LOOKUP_REPOSITORY_RE = /^[a-z0-9_.-]+\/[a-z0-9_.-]+$/;
+
+function lookupRepository(repository) {
+  if (
+    typeof repository !== "string" ||
+    !LOOKUP_REPOSITORY_RE.test(repository) ||
+    repository.split("/").some((part) => part === "." || part === "..")
+  ) fail("repository lookup name is malformed");
+  return repository;
+}
+
+/** `repositories/<owner>/<name>.json`, the intake lookup for one repository. */
+export function repositoryLookupUrl(repository, databaseBase) {
+  const base = new URL(databaseBase);
+  const expected = new URL(`repositories/${lookupRepository(repository)}.json`, base);
+  if (expected.origin !== base.origin) fail("repository lookup path escaped the database origin");
+  return expected;
+}
+
+/**
+ * How many active results one repository holds. Only the count is read; the
+ * rows are the submission form's business, but must still be the shape that
+ * count describes.
+ */
+export function validateRepositoryLookup(value, repository) {
+  const lookup = exactObject(
+    value,
+    ["schema_version", "repository", "registrations_total", "truncated", "registrations"],
+    "repository lookup",
+  );
+  if (lookup.schema_version !== 2) fail("unsupported repository lookup schema_version");
+  if (lookup.repository !== lookupRepository(repository)) fail("repository lookup names another repository");
+  const total = lookup.registrations_total;
+  if (!Number.isSafeInteger(total) || total < 0) fail("invalid repository lookup total");
+  if (typeof lookup.truncated !== "boolean") fail("invalid repository lookup truncation");
+  const rows = array(lookup.registrations, "repository lookup registrations");
+  if (lookup.truncated ? rows.length >= total : rows.length !== total) {
+    fail("repository lookup rows disagree with its total");
+  }
+  return total;
+}
+
 export function versionsUrl(id, databaseBase) {
   if (typeof id !== "string" || !ID_RE.test(id)) fail("version index ID is malformed");
   const base = new URL(databaseBase);

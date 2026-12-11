@@ -1244,6 +1244,51 @@ footer {
   color: var(--copied);
 }
 
+.entry-badge .badge-snippet {
+  margin: 0 0 1rem;
+}
+
+.badge-snippet-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+  margin: 0 0 .4rem;
+}
+
+.badge-label {
+  font: bold .85rem/1.2 var(--sans);
+}
+
+.badge-preview {
+  height: 20px;
+  width: auto;
+}
+
+pre.badge-markdown {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.repository-filter {
+  margin: .5rem 0;
+}
+
+.repository-filter-clear {
+  min-height: 2.75rem;
+  padding: .3rem .65rem;
+  border: 1px solid var(--line);
+  background: var(--control);
+  color: var(--ink);
+  cursor: pointer;
+  font: .85rem/1.2 var(--sans);
+}
+
+.repository-filter-clear:hover,
+.repository-filter-clear:focus-visible {
+  background: var(--control-hover);
+}
+
 .citation-bibtex {
   max-width: 100%;
   margin: 0;
