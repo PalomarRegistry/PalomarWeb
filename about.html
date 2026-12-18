@@ -380,10 +380,13 @@
           Lean’s replay is a second pass rather than a second implementation: it
           guards against a proof that manipulated the elaborator, not against a
           bug in Lean’s kernel itself. Palomar therefore always requires a
-          genuinely independent second kernel: <code>con-ron</code>, or
-          <code>con-leche</code> from the same release when
-          <code>con-ron</code> runs out of time or reaches one of its size
-          limits. Any rejection blocks registration. <code>nanoda</code> also
+          genuinely independent second kernel, <code>con-ron</code>. If
+          <code>con-ron</code> cannot decide because it reached a time, memory,
+          size or stack limit, Palomar runs it once more with a much larger
+          stack and time limit; if it still cannot decide, Palomar’s
+          maintainers examine the run and retry it by hand, and no other
+          checker decides in its place. Any rejection blocks registration.
+          <code>nanoda</code> also
           replays the proof as an advisory check, and is listed when it accepts.
           Palomar publishes the exact kernels used with every registry entry:
           the NanoDa commit for earlier records, and the independent kernels
