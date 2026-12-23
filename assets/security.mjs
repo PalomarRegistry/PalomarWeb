@@ -33,6 +33,9 @@ const SUPPORTED_ENTRY_SCHEMA_VERSIONS = new Set([3, 4, 5]);
 // separately built tools.
 const TOOLCHAIN_PROVENANCE_VERSIONS = new Set([5]);
 const BUNDLED_TOOLS = ["lake", "lean", "leanexport", "leanchecker", "nanoda_bin", "con-ron", "bwrap"];
+// Lean toolchains from v4.38 bundle no NanoDa, so their records carry no
+// `nanoda_bin` digest. One that is present is still checked.
+const OPTIONAL_BUNDLED_TOOLS = new Set(["nanoda_bin"]);
 const RELEASE_TAG_RE = /^v[0-9]+\.[0-9]+\.[0-9]+$/;
 const KERNEL_NAME_RE = /^[a-z][a-z0-9_-]{0,31}$/;
 
@@ -1681,8 +1684,10 @@ export function validateEntry(entry, summary) {
   string(verification.workflow_url, "entry.verification.workflow_url");
   if (hasToolchainProvenance(entry)) {
     commit(verification.toolchain_commit, "entry.verification.toolchain_commit");
-    const digests = exactObject(verification.tool_digests, BUNDLED_TOOLS, "entry.verification.tool_digests");
-    for (const tool of BUNDLED_TOOLS) digest(digests[tool], `entry.verification.tool_digests.${tool}`);
+    const recorded = object(verification.tool_digests, "entry.verification.tool_digests");
+    const tools = BUNDLED_TOOLS.filter((tool) => !OPTIONAL_BUNDLED_TOOLS.has(tool) || Object.hasOwn(recorded, tool));
+    const digests = exactObject(recorded, tools, "entry.verification.tool_digests");
+    for (const tool of tools) digest(digests[tool], `entry.verification.tool_digests.${tool}`);
     const kernels = array(verification.kernels, "entry.verification.kernels");
     if (kernels.length === 0 || kernels.length > 8) fail("entry.verification.kernels is not a bounded list");
     for (const [position, value] of kernels.entries()) {
