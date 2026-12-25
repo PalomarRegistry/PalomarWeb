@@ -317,3 +317,18 @@ test("named-declaration routes use the shared exact-tombstone presentation", asy
   assert.deepEqual(rendered, [tombstone, view.content]);
   assert.equal(view.status.hidden, true);
 });
+
+test("snapshot routes refuse repeated identity fields before any read", async () => {
+  for (const extra of ["version=3", "id=PALOMAR-2026-08-08-000002"]) {
+    const params = new URLSearchParams(`id=PALOMAR-2026-08-08-000001&version=2&${extra}`);
+    let loads = 0;
+    const loadEntry = async () => { loads += 1; return { tombstone: {} }; };
+    const { settings, view } = entryDependencies({ params, loadEntry });
+    await renderEntryPage(settings);
+    const render = pageDocument("#render-content");
+    await renderChallengePage({ params, document: render.document, loadEntry, renderExactTombstone() {} });
+    assert.equal(loads, 0);
+    assert.match(view.status.textContent, /invalid Palomar ID or version/);
+    assert.match(render.status.textContent, /valid Palomar ID and version/);
+  }
+});
