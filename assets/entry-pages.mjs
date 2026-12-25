@@ -7,6 +7,10 @@ function parsedVersion(value) {
   return Number.isSafeInteger(version) ? version : null;
 }
 
+function hasAmbiguousIdentity(params) {
+  return params.getAll("id").length > 1 || params.getAll("version").length > 1;
+}
+
 /**
  * Open the disclosures that would otherwise hide a fragment target.
  *
@@ -51,7 +55,7 @@ export async function renderEntryPage({
   const id = params.get("id");
   const versionParameter = params.get("version");
   const version = versionParameter === null ? null : parsedVersion(versionParameter);
-  if (!PALOMAR_ID.test(id || "") || (versionParameter !== null && version === null)) {
+  if (hasAmbiguousIdentity(params) || !PALOMAR_ID.test(id || "") || (versionParameter !== null && version === null)) {
     status.textContent = "This registry link has a missing or invalid Palomar ID or version.";
     status.classList.add("error");
     return;
@@ -103,7 +107,7 @@ export async function renderChallengePage({
   const id = params.get("id");
   const versionParameter = params.get("version") || "";
   const version = parsedVersion(versionParameter);
-  if (!PALOMAR_ID.test(id || "") || version === null) {
+  if (hasAmbiguousIdentity(params) || !PALOMAR_ID.test(id || "") || version === null) {
     status.textContent = "This render link is missing a valid Palomar ID and version.";
     status.classList.add("error");
     return;
