@@ -25,6 +25,7 @@ const browserModuleFiles = [
   "citation-presentation.mjs",
   "clipboard.mjs",
   "cost-freshness.js",
+  "entry-evidence-view.mjs",
   "entry-history-presentation.mjs",
   "entry-pages.mjs",
   "formalization-presentation.mjs",
