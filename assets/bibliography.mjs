@@ -91,7 +91,10 @@ function referenceLink(identifier) {
     }
   } else if (site.key === "oeis") {
     const match = /^\/(A[0-9]{6})\/?$/.exec(href.pathname);
-    if (match) label = `OEIS:${match[1]}`;
+    if (match) {
+      label = `OEIS:${match[1]}`;
+      if (!href.search && !href.hash) href = mathematicalSourceUrl(label).href;
+    }
   }
   return { href, label, icon: site.icon };
 }

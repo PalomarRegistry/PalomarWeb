@@ -133,3 +133,21 @@ test("bracketed citation links strip unmatched closing brackets", () => {
     "https://oeis.org/A116485",
   ]);
 });
+
+test("OEIS aliases share provenance without losing more specific links", () => {
+  const links = entryReferenceLinks(provenance([
+    "https://www.oeis.org/A116485/",
+    "https://oeis.org/A116485#comments",
+    "https://oeis.org/A116485?language=english",
+    "https://oeis.org/A116485/b116485.txt",
+  ], ["OEIS:A116485"]));
+  assert.deepEqual(links.map(({ href }) => href.href), [
+    "https://oeis.org/A116485",
+    "https://oeis.org/A116485#comments",
+    "https://oeis.org/A116485?language=english",
+    "https://oeis.org/A116485/b116485.txt",
+  ]);
+  assert.equal(links[0].label, "OEIS:A116485");
+  assert.equal(links[0].descriptions.length, 2);
+  assert.match(links[0].descriptions[1], /^Related formalization:/);
+});
