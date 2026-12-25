@@ -74,11 +74,8 @@ export function renderRegistryPage({ document, window, loadResults, renderRows }
     clear.addEventListener("click", () => {
       // Through apply(), so whatever the other controls now say is what is
       // asked, including an edit still waiting out the typing pause.
-      const p = parameters();
-      p.delete("repo");
-      navigate(p, true);
       showRepository(null);
-      apply();
+      apply({ clearRepository: true });
     });
     repositoryFilter.append("Showing entries from the source repository ", name, ". ", clear);
   }
@@ -131,8 +128,9 @@ export function renderRegistryPage({ document, window, loadResults, renderRows }
       if (current === generation) grid.setAttribute("aria-busy", "false");
     }
   }
-  function apply() {
+  function apply({ clearRepository = false } = {}) {
     const p = parameters();
+    if (clearRepository) p.delete("repo");
     for (const [name, control] of controls) {
       const value = control?.value.trim();
       if (value) p.set(name, value); else p.delete(name);
