@@ -83,6 +83,9 @@ test("deployment build versions coupled browser assets", async () => {
     assert.match(index, /assets\/app\.js\?v=0123456789abcdef/);
     assert.match(about, /assets\/style\.css\?v=0123456789abcdef/);
     assert.match(about, /assets\/about\.js\?v=0123456789abcdef/);
+    const costs = await readFile(path.join(destination, "costs.html"), "utf8");
+    assert.match(costs, /assets\/cost-freshness\.js\?v=0123456789abcdef/);
+    await readFile(path.join(destination, "assets", "cost-freshness.js"), "utf8");
     const aboutScript = await readFile(path.join(destination, "assets", "about.js"), "utf8");
     assert.match(aboutScript, /\.\/clipboard\.mjs\?v=0123456789abcdef/);
     assert.match(app, /\.\/bibliography\.mjs\?v=0123456789abcdef/);
