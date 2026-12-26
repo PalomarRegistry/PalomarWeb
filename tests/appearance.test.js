@@ -206,6 +206,15 @@ test("the public cost page is aggregate, fresh, and free of private identifiers"
   assert.match(html, /Independent billing check/);
   assert.match(html, /<time datetime="[^"]+">/);
   assert.match(html, /contains no submissions, identities, API keys/);
+  // When it was generated is the first thing under the title, and the page
+  // loads the script that calls it stale once the daily refresh has failed.
+  const title = html.indexOf("<h1>Operating cost run rate</h1>");
+  const generated = html.search(
+    /<p id="cost-generated" class="cost-generated" data-stale-after-hours="\d+">\s*Generated <time datetime="[^"]+">/,
+  );
+  assert.ok(title >= 0 && generated > title, "costs.html lacks its generated time under the title");
+  assert.ok(generated < html.indexOf("<section"), "the generated time is not above the figures");
+  assert.match(html, /<script type="module" src="assets\/cost-freshness\.js"><\/script>/);
   assert.doesNotMatch(
     html,
     /OPENAI_ADMIN_KEY|CLOUDFLARE_API_TOKEN|PALOMAR_BILLING_TOKEN|proj_|sk-/,

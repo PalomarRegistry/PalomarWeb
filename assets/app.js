@@ -17,7 +17,8 @@ import {
   renderEntryPage,
 } from "./entry-pages.mjs";
 import { createChallengePresentation } from "./challenge-presentation.mjs";
-import { mathematicalSourceUrl } from "./bibliography.mjs";
+import { entryReferenceLinks, mathematicalSourceUrl } from "./bibliography.mjs";
+import { canonicalRepository, createBadgePresentation } from "./badge-presentation.mjs";
 import { createCitationPresentation } from "./citation-presentation.mjs";
 import { createEntryHistoryPresentation } from "./entry-history-presentation.mjs";
 import { createFormalizationPresentation } from "./formalization-presentation.mjs";
@@ -95,6 +96,7 @@ const {
   dataSource,
   fetchJson,
   loadAvailabilityBounded,
+  loadRepositoryEntries,
   loadResults,
   loadRecentRenders,
   loadEntry,
@@ -582,6 +584,20 @@ const {
 } = createEntryHistoryPresentation({ document, localPageUrl, window });
 const { citationSection } = createCitationPresentation({ document, navigator, window });
 
+function repositoryListPageUrl(repository) {
+  const target = new URL("/", window.location.href);
+  target.search = "";
+  target.searchParams.set("repo", repository);
+  return carryLocalOverrides(target);
+}
+
+const { badgeSection } = createBadgePresentation({
+  document,
+  navigator,
+  window,
+  localListUrl: repositoryListPageUrl,
+});
+
 /** One kind of assurance, named so the two can be told apart at a glance. */
 function assurance(kind, ...content) {
   const paragraph = el("p");
@@ -852,6 +868,31 @@ async function renderEntry(
   const byline = el("p", "byline", "By ");
   appendPeople(byline, entry.authors);
   heading.append(byline);
+  const references = entryReferenceLinks(entry.provenance);
+  if (references.length) {
+    const navigation = el("nav", "entry-references");
+    navigation.setAttribute("aria-label", "References");
+    navigation.append(el("span", "reference-heading", "References"));
+    const list = el("ul", "reference-links");
+    for (const reference of references) {
+      const link = externalLink(reference.label, reference.href);
+      const icon = el("img", "reference-icon");
+      icon.src = new URL(`assets/reference-icons/${reference.icon}`, document.baseURI).href;
+      icon.alt = "";
+      icon.width = 16;
+      icon.height = 16;
+      icon.setAttribute("aria-hidden", "true");
+      link.prepend(icon);
+      const description = reference.descriptions.join("; ");
+      link.title = description;
+      link.setAttribute("aria-label", `${reference.label} — ${description}`);
+      const item = el("li");
+      item.append(link);
+      list.append(item);
+    }
+    navigation.append(list);
+    heading.append(navigation);
+  }
 
   const evidence = el("section", "entry-evidence");
   const evidenceTitle = el("div", "section-heading");
@@ -974,6 +1015,11 @@ async function renderEntry(
       ),
       detailRow("Verification workflow commit", entry.verification.workflow_commit),
       detailRow("Workflow run attempt", String(entry.verification.workflow_run_attempt)),
+      externalDetailRow(
+        "Re-run the check",
+        `tools/reproduce-entry ${entry.id}-v${entry.version}`,
+        "https://github.com/PalomarRegistry/PalomarDatabaseTools#reproducing-an-entry",
+      ),
       licenceRow(entry, sourceAvailability),
     );
   }
@@ -1054,6 +1100,11 @@ async function renderEntry(
   });
   const versionNoticeNode = versionNotice(entry, currentVersion);
   const citation = citationSection(entry);
+  const repository = canonicalRepository(entry.source.repository);
+  const badges = badgeSection(entry, {
+    databaseBase,
+    repositoryEntries: repository === null ? null : loadRepositoryEntries(repository),
+  });
   const history = versionHistory(entry, versions, currentVersion);
   content.append(heading);
   // A broken or degraded source affects every link on the page and remains a
@@ -1074,6 +1125,7 @@ async function renderEntry(
     provenanceSection(entry, sourceAvailability),
     classificationSection(entry),
     citation,
+    badges,
     editorial,
     history,
   );

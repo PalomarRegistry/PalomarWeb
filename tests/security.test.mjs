@@ -1813,6 +1813,30 @@ test("a schema-5 record names the toolchain and its kernels instead of the four 
   );
 });
 
+test("a schema-5 record from a toolchain without NanoDa omits its digest", () => {
+  const record = toolchainEntry();
+  const { nanoda_bin, ...digests } = record.verification.tool_digests;
+  const verification = {
+    ...record.verification,
+    tool_digests: digests,
+    kernels: [{ name: "con-ron", argv: ["/toolchain/bin/con-ron"] }],
+  };
+  assert.equal(validateEntry(toolchainEntry({ verification }), summary()).schema_version, 5);
+  assert.throws(
+    () => validateEntry(toolchainEntry({ verification: { ...verification, tool_digests: { ...digests, nanoda_bin: "x" } } }), summary()),
+    /tool_digests\.nanoda_bin/,
+  );
+  const { "con-ron": conRon, ...withoutConRon } = digests;
+  assert.throws(
+    () => validateEntry(toolchainEntry({ verification: { ...verification, tool_digests: withoutConRon } }), summary()),
+    /tool_digests has an invalid shape/,
+  );
+  assert.throws(
+    () => validateEntry(toolchainEntry({ verification: { ...verification, tool_digests: { ...digests, nanoda: "7".repeat(64) } } }), summary()),
+    /tool_digests has an invalid shape/,
+  );
+});
+
 test("an older record rendered after landrun names the renderer's bubblewrap release", () => {
   const record = entry();
   const { landrun_commit, ...render } = record.challenge_render;
