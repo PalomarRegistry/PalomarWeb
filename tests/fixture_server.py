@@ -530,7 +530,8 @@ class Handler(SimpleHTTPRequestHandler):
                     and (not params.get("msc") or any(code.startswith(params["msc"].upper()) for code in row["classification"]["msc2020"]))
                     and (params.get("trust", "all") == "all" or params["trust"] == row["trust"]["level"])
                     and (not params.get("from") or date >= params["from"])
-                    and (not params.get("to") or date <= params["to"]))
+                    and (not params.get("to") or date <= params["to"])
+                    and (not params.get("repo") or row["source"]["repository"].lower() == params["repo"].lower()))
             rows = [r for r in rows if matches(r)]
             rows.sort(key=lambda r: (r["id"] if params.get("order") == "registered" else r["published_at"], r["id"]), reverse=True)
             self.send_bytes(json.dumps({"schema_version": 1, "revision": 1, "release": "a" * 64,
@@ -626,6 +627,40 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_bytes(
                 json.dumps({"schema_version": 2, "renders": rows}).encode(),
                 "application/json",
+            )
+            return
+        # One repository's intake lookup, which the entry page reads to decide
+        # whether to offer a repository badge, and the badges themselves.
+        lookup = re.fullmatch(r"/database/repositories/([a-z0-9_.-]+/[a-z0-9_.-]+)\.json", path)
+        if lookup:
+            repository = lookup.group(1)
+            identifiers = sorted(
+                {item["id"] for item in ENTRIES.values()
+                 if item["source"]["repository"].lower() == repository},
+                reverse=True,
+            )
+            if not identifiers:
+                self.send_error(404)
+                return
+            self.send_bytes(json.dumps({
+                "schema_version": 2,
+                "repository": repository,
+                "registrations_total": len(identifiers),
+                "truncated": False,
+                "registrations": [
+                    {"id": identifier, "project_path": None,
+                     "comparator_config_path": "comparator.json"}
+                    for identifier in identifiers
+                ],
+            }).encode(), "application/json")
+            return
+        if re.fullmatch(
+            r"/database/badges/(?:PALOMAR-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{6}|repo/[a-z0-9_.-]+/[a-z0-9_.-]+)\.svg",
+            path,
+        ):
+            self.send_bytes(
+                b'<svg xmlns="http://www.w3.org/2000/svg" width="90" height="20"><title>Palomar</title></svg>\n',
+                "image/svg+xml",
             )
             return
         # The versions of one result, which is what an entry page reads instead
