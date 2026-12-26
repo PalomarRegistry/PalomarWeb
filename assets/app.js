@@ -21,6 +21,7 @@ import { entryReferenceLinks, mathematicalSourceUrl } from "./bibliography.mjs";
 import { canonicalRepository, createBadgePresentation } from "./badge-presentation.mjs";
 import { createCitationPresentation } from "./citation-presentation.mjs";
 import { createEntryHistoryPresentation } from "./entry-history-presentation.mjs";
+import { createEvidenceDossier } from "./evidence-dossier.mjs";
 import { createFormalizationPresentation } from "./formalization-presentation.mjs";
 import { createRegistryLoader } from "./registry-loading.mjs";
 import { createStatementPreview } from "./statement-preview.mjs";
@@ -583,6 +584,7 @@ const {
   versionNotice,
 } = createEntryHistoryPresentation({ document, localPageUrl, window });
 const { citationSection } = createCitationPresentation({ document, navigator, window });
+const { exportButton: evidenceDossierButton } = createEvidenceDossier({ document, window });
 
 function repositoryListPageUrl(repository) {
   const target = new URL("/", window.location.href);
@@ -868,6 +870,7 @@ async function renderEntry(
   const byline = el("p", "byline", "By ");
   appendPeople(byline, entry.authors);
   heading.append(byline);
+  heading.append(evidenceDossierButton(entry, () => sourceAvailability.current));
   const references = entryReferenceLinks(entry.provenance);
   if (references.length) {
     const navigation = el("nav", "entry-references");
