@@ -19,10 +19,12 @@ const publicFiles = [...htmlFiles, "site.webmanifest", "favicon.svg", "llms.txt"
 const browserModuleFiles = [
   "about.js",
   "app.js",
+  "badge-presentation.mjs",
   "bibliography.mjs",
   "challenge-presentation.mjs",
   "citation-presentation.mjs",
   "clipboard.mjs",
+  "cost-freshness.js",
   "entry-history-presentation.mjs",
   "entry-pages.mjs",
   "formalization-presentation.mjs",
@@ -30,9 +32,10 @@ const browserModuleFiles = [
   "presentation-text.mjs",
   "registry-dates.mjs",
   "registry-loading.mjs",
+  "registry-page.mjs",
   "rendering.js",
-  "searching.mjs",
   "security.mjs",
+  "searching.mjs",
   "source-preservation.mjs",
   "statement-preview.mjs",
   "subject-pages.mjs",
@@ -44,7 +47,20 @@ const assetFiles = [
 ];
 // Copied verbatim into assets/, keeping their subdirectory. Listed separately
 // because they are data rather than code: no version query, no rewriting.
-const assetDataFiles = ["data/arxiv-categories.json", "data/msc2020-codes.json"];
+const assetDataFiles = [
+  "data/arxiv-categories.json", "data/msc2020-codes.json",
+  "reference-icons/arxiv.png",
+  "reference-icons/doi.png",
+  "reference-icons/hexagon.svg",
+  "reference-icons/erdosproblems.png",
+  "reference-icons/afp.ico",
+  "reference-icons/mathoverflow.ico",
+  "reference-icons/oeis.ico",
+  "reference-icons/zbmath.ico",
+  "reference-icons/proofatlas.svg",
+  "reference-icons/euclid.png",
+  "reference-icons/eudml.ico",
+];
 /**
  * Every file the deployment carries, as paths from the repository root.
  *
@@ -168,6 +184,7 @@ export async function buildSite({ output, version }) {
       .replaceAll('href="assets/style.css"', `href="assets/style.css?v=${version}"`)
       .replaceAll('href="/assets/style.css"', `href="/assets/style.css?v=${version}"`)
       .replaceAll('src="assets/about.js"', `src="assets/about.js?v=${version}"`)
+      .replaceAll('src="assets/cost-freshness.js"', `src="assets/cost-freshness.js?v=${version}"`)
       .replaceAll('src="assets/app.js"', `src="assets/app.js?v=${version}"`);
     await writeFile(target, versioned);
   }
