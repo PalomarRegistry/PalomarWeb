@@ -5,6 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { init, parse } from "es-module-lexer";
+import { entryReferenceLinks } from "../assets/bibliography.mjs";
 
 import {
   buildSite,
@@ -19,6 +20,26 @@ test("deployment build versions coupled browser assets", async () => {
   const destination = path.join(root, output);
   try {
     await buildSite({ output, version: "0123456789abcdef" });
+    const referenceUrls = [
+      "https://arxiv.org/abs/2605.20695", "https://doi.org/10.1137/0327028",
+      "https://hexagonmath.org/2610.00022", "https://www.erdosproblems.com/501",
+      "https://isa-afp.org/entries/Example.html", "https://mathoverflow.net/a/449571",
+      "https://oeis.org/A116485", "https://zbmath.org/3254142",
+      "https://proofatlas.ai/formalizations/example/", "https://projecteuclid.org/example",
+      "https://eudml.org/doc/158244",
+    ];
+    const references = entryReferenceLinks({
+      mathematical_sources: referenceUrls.map((identifier) => ({
+        identifier, title: "Example source", relationship: "background",
+      })),
+      related_formalizations: [],
+    });
+    assert.equal(references.length, 11);
+    for (const { icon } of references) {
+      const file = `assets/reference-icons/${icon}`;
+      assert.ok(shippedFiles.includes(file), `${file} must be included in deployment`);
+      assert.deepEqual(await readFile(path.join(destination, file)), await readFile(path.join(root, file)));
+    }
     const index = await readFile(path.join(destination, "index.html"), "utf8");
     const about = await readFile(path.join(destination, "about.html"), "utf8");
     const app = await readFile(path.join(destination, "assets", "app.js"), "utf8");
@@ -62,6 +83,9 @@ test("deployment build versions coupled browser assets", async () => {
     assert.match(index, /assets\/app\.js\?v=0123456789abcdef/);
     assert.match(about, /assets\/style\.css\?v=0123456789abcdef/);
     assert.match(about, /assets\/about\.js\?v=0123456789abcdef/);
+    const costs = await readFile(path.join(destination, "costs.html"), "utf8");
+    assert.match(costs, /assets\/cost-freshness\.js\?v=0123456789abcdef/);
+    await readFile(path.join(destination, "assets", "cost-freshness.js"), "utf8");
     const aboutScript = await readFile(path.join(destination, "assets", "about.js"), "utf8");
     assert.match(aboutScript, /\.\/clipboard\.mjs\?v=0123456789abcdef/);
     assert.match(app, /\.\/bibliography\.mjs\?v=0123456789abcdef/);
