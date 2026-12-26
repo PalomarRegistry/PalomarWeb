@@ -18,7 +18,8 @@ Use https://data.palomar-registry.org (CORS `*`, CC0).
 
 `/api/v1/results` accepts `q`, `arxiv`, `msc` (prefix),
 `trust=all|high|qualified`, `order=updated|registered`, inclusive `from`/`to`
-(YYYY-MM-DD), exact `id` lookup, and `cursor`. Filters combine across the entire registry. Text
+(YYYY-MM-DD), exact `id` lookup, `repo={owner}/{repo}` (source repository,
+case-insensitive), and `cursor`. Filters combine across the entire registry. Text
 searches current titles, abstracts, authors, theorem names and repositories;
 words are ANDed, accents folded, and common function words ignored.
 Use at most 4096 UTF-8 bytes and 20 distinct normalized words.
@@ -42,9 +43,12 @@ to fetch as written:
 - `/repositories/{owner}/{repo}.json` (lowercase)
 - `/subjects/arxiv/{code}.json` and `/subjects/msc/{code}.json`
 - `/registration-identities/{sha256}.json`
+- `/badges/PALOMAR-YYYY-MM-DD-NNNNNN.svg` and `/badges/repo/{owner}/{repo}.svg`
+  (lowercase): README badges; the entry page gives copy-paste Markdown
 
 Cite `id` and integer `version`. An unversioned URL floats to latest. Human
-permalink: `/entry?id=PALOMAR-…&version=N`.
+permalink: `/entry?id=PALOMAR-…&version=N`. Registry list for one source
+repository: `/?repo={owner}/{repo}`.
 
 ## Submit, watch, register
 
