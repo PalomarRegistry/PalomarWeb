@@ -512,6 +512,34 @@ button:focus-visible {
   color: var(--caution);
 }
 
+/* The generated cost page: when it was made, whether that is too long ago,
+   and any warnings the generator attached to its figures. */
+.cost-generated {
+  margin: -0.4rem 0 1.4rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--line);
+}
+
+.cost-generated.stale {
+  border-left-color: var(--warning);
+  color: var(--warning);
+}
+
+.cost-generated .cost-stale {
+  text-transform: none;
+}
+
+.cost-warnings {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--caution);
+  background: var(--notice-paper);
+}
+
+.cost-warnings h2 {
+  margin-top: 0.2rem;
+  color: var(--caution);
+}
+
 .status.empty {
   padding-block: 2rem;
 }
@@ -1214,6 +1242,51 @@ footer {
 .citation-copy.copied {
   border-color: var(--success-line);
   color: var(--copied);
+}
+
+.entry-badge .badge-snippet {
+  margin: 0 0 1rem;
+}
+
+.badge-snippet-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+  margin: 0 0 .4rem;
+}
+
+.badge-label {
+  font: bold .85rem/1.2 var(--sans);
+}
+
+.badge-preview {
+  height: 20px;
+  width: auto;
+}
+
+pre.badge-markdown {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.repository-filter {
+  margin: .5rem 0;
+}
+
+.repository-filter-clear {
+  min-height: 2.75rem;
+  padding: .3rem .65rem;
+  border: 1px solid var(--line);
+  background: var(--control);
+  color: var(--ink);
+  cursor: pointer;
+  font: .85rem/1.2 var(--sans);
+}
+
+.repository-filter-clear:hover,
+.repository-filter-clear:focus-visible {
+  background: var(--control-hover);
 }
 
 .citation-bibtex {
