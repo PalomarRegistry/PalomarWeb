@@ -1385,6 +1385,59 @@ test("entry pages offer a version-pinned BibTeX citation that can be copied", as
   await expect(citation.getByRole("button", { name: "Copied!" })).toHaveClass(/copied/);
 });
 
+test("entry pages offer README badge Markdown for the entry and its repository", async ({ context, page }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto(
+    `/entry.html?id=PALOMAR-2026-07-29-000123&version=1&database=${database}`,
+  );
+  const box = page.locator(".entry-badge");
+  await expect(box.getByRole("heading", { name: "README badge" })).toBeVisible();
+  const markdown = box.locator(".badge-markdown code");
+  await expect(markdown.first()).toHaveText(
+    "[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-07-29-000123.svg)]" +
+      "(https://palomar-registry.org/entry.html?id=PALOMAR-2026-07-29-000123)",
+  );
+  // Both fixture results come from example/challenge, so the repository
+  // badge is offered too, and its list link keeps the local data source.
+  await expect(markdown).toHaveCount(2);
+  await expect(markdown.nth(1)).toHaveText(
+    "[![Palomar](https://data.palomar-registry.org/badges/repo/example/challenge.svg)]" +
+      "(https://palomar-registry.org/?repo=example/challenge)",
+  );
+  const list = box.getByRole("link", { name: "2 entries from example/challenge" });
+  await expect(list).toHaveAttribute("href", /\/\?repo=example%2Fchallenge&database=/);
+  // The previews load from the data origin the page reads, under its policy.
+  await expect(box.locator(".badge-preview").first()).toHaveJSProperty("naturalWidth", 90);
+
+  await box.getByRole("button", { name: "Copy entry badge Markdown" }).click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-07-29-000123.svg)]" +
+      "(https://palomar-registry.org/entry.html?id=PALOMAR-2026-07-29-000123)",
+  );
+  await list.click();
+  await expect(page.locator("#repository-filter")).toContainText("example/challenge");
+});
+
+test("the registry list filters by source repository from a deep link", async ({ page }) => {
+  await page.goto(`/?view=cards&database=${database}&repo=Example/Challenge`);
+  await expect(page.locator(".entry-card:visible")).toHaveCount(2);
+  const notice = page.locator("#repository-filter");
+  await expect(notice).toBeVisible();
+  await expect(notice).toContainText("Example/Challenge");
+
+  await page.goto(`/?view=cards&database=${database}&repo=example/elsewhere`);
+  await expect(page.locator(".entry-card:visible")).toHaveCount(0);
+  await expect(page.locator("#status")).toContainText("No registry entries match");
+  // Other filters keep the repository; clearing it lists everything again.
+  await page.locator("#arxiv-query").fill("math.NT");
+  await expect(page).toHaveURL(/repo=example%2Felsewhere/);
+  await page.locator("#arxiv-query").fill("");
+  await notice.getByRole("button", { name: "Show all repositories" }).click();
+  await expect(notice).toBeHidden();
+  await expect(page).not.toHaveURL(/repo=/);
+  await expect(page.locator(".entry-card:visible")).toHaveCount(2);
+});
+
 test("a single current version has no supersession treatment", async ({ page }) => {
   await page.goto(`/?view=cards&database=${database}`);
   const card = page.locator(".entry-card").nth(1);
