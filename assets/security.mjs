@@ -33,6 +33,9 @@ const SUPPORTED_ENTRY_SCHEMA_VERSIONS = new Set([3, 4, 5]);
 // separately built tools.
 const TOOLCHAIN_PROVENANCE_VERSIONS = new Set([5]);
 const BUNDLED_TOOLS = ["lake", "lean", "leanexport", "leanchecker", "nanoda_bin", "con-ron", "bwrap"];
+// Lean toolchains from v4.38 bundle no NanoDa, so their records carry no
+// `nanoda_bin` digest. One that is present is still checked.
+const OPTIONAL_BUNDLED_TOOLS = new Set(["nanoda_bin"]);
 const RELEASE_TAG_RE = /^v[0-9]+\.[0-9]+\.[0-9]+$/;
 const KERNEL_NAME_RE = /^[a-z][a-z0-9_-]{0,31}$/;
 
@@ -795,6 +798,48 @@ export function entryRecordUrl(summary, databaseBase) {
     fail("entry path escaped the canonical database prefix");
   }
   return resolved;
+}
+
+const LOOKUP_REPOSITORY_RE = /^[a-z0-9_.-]+\/[a-z0-9_.-]+$/;
+
+function lookupRepository(repository) {
+  if (
+    typeof repository !== "string" ||
+    !LOOKUP_REPOSITORY_RE.test(repository) ||
+    repository.split("/").some((part) => part === "." || part === "..")
+  ) fail("repository lookup name is malformed");
+  return repository;
+}
+
+/** `repositories/<owner>/<name>.json`, the intake lookup for one repository. */
+export function repositoryLookupUrl(repository, databaseBase) {
+  const base = new URL(databaseBase);
+  const expected = new URL(`repositories/${lookupRepository(repository)}.json`, base);
+  if (expected.origin !== base.origin) fail("repository lookup path escaped the database origin");
+  return expected;
+}
+
+/**
+ * How many active results one repository holds. Only the count is read; the
+ * rows are the submission form's business, but must still be the shape that
+ * count describes.
+ */
+export function validateRepositoryLookup(value, repository) {
+  const lookup = exactObject(
+    value,
+    ["schema_version", "repository", "registrations_total", "truncated", "registrations"],
+    "repository lookup",
+  );
+  if (lookup.schema_version !== 2) fail("unsupported repository lookup schema_version");
+  if (lookup.repository !== lookupRepository(repository)) fail("repository lookup names another repository");
+  const total = lookup.registrations_total;
+  if (!Number.isSafeInteger(total) || total < 0) fail("invalid repository lookup total");
+  if (typeof lookup.truncated !== "boolean") fail("invalid repository lookup truncation");
+  const rows = array(lookup.registrations, "repository lookup registrations");
+  if (lookup.truncated ? rows.length >= total : rows.length !== total) {
+    fail("repository lookup rows disagree with its total");
+  }
+  return total;
 }
 
 export function versionsUrl(id, databaseBase) {
@@ -1633,8 +1678,10 @@ export function validateEntry(entry, summary) {
   string(verification.workflow_url, "entry.verification.workflow_url");
   if (hasToolchainProvenance(entry)) {
     commit(verification.toolchain_commit, "entry.verification.toolchain_commit");
-    const digests = exactObject(verification.tool_digests, BUNDLED_TOOLS, "entry.verification.tool_digests");
-    for (const tool of BUNDLED_TOOLS) digest(digests[tool], `entry.verification.tool_digests.${tool}`);
+    const recorded = object(verification.tool_digests, "entry.verification.tool_digests");
+    const tools = BUNDLED_TOOLS.filter((tool) => !OPTIONAL_BUNDLED_TOOLS.has(tool) || Object.hasOwn(recorded, tool));
+    const digests = exactObject(recorded, tools, "entry.verification.tool_digests");
+    for (const tool of tools) digest(digests[tool], `entry.verification.tool_digests.${tool}`);
     const kernels = array(verification.kernels, "entry.verification.kernels");
     if (kernels.length === 0 || kernels.length > 8) fail("entry.verification.kernels is not a bounded list");
     for (const [position, value] of kernels.entries()) {
